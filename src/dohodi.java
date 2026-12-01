@@ -15,9 +15,7 @@ public class dohodi {
         }
     }
 
-    public static int saving(int earnings, int spendings) {
-        int tax1 = simplifiedTaxationSystem(earnings);
-        int tax2 = simplifiedTaxationSystemMinus(earnings, spendings);
+    public static int saving(int tax1, int tax2) {
         int economyG;
         if (tax1 < tax2) {
             economyG = tax2 - tax1;
@@ -55,12 +53,12 @@ public class dohodi {
                     System.out.println("Мы советуем вам УСН доходы");
                     System.out.println("Ваш налог составит: " + tax1 + " рублей");
                     System.out.println("Налог на другой системе: " + tax2 + " рублей");
-                    System.out.println("Экономия: " + saving(earnings, spendings) + " рублей");
+                    System.out.println("Экономия: " + saving(tax1, tax2) + " рублей");
                 } else if (tax1 > tax2) {
                     System.out.println("Вам подойдет УСН доходы минус расходы");
                     System.out.println("Ваш налог составит: " + tax2 + " рублей");
                     System.out.println("Налог на другой системе: " + tax1 + " рублей");
-                    System.out.println("Экономия: " + saving(earnings, spendings) + " рублей");
+                    System.out.println("Экономия: " + saving(tax1, tax2) + " рублей");
                 } else {
                     System.out.println("Можете выбрать любую систему налогообложения");
                 }
